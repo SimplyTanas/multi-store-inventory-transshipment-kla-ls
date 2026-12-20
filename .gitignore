@@ -1,0 +1,22 @@
+# Private documentation
+doc/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Raw M5 dataset (download separately from Kaggle)
+data/raw/*.csv
+data/raw/*.zip
+
+# Temp / Office lock files
+~$*
+
+# OS / IDE
+.DS_Store
+__MACOSX/
+Thumbs.db
+.vscode/
+.idea/
