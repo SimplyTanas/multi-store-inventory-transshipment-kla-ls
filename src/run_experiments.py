@@ -7,17 +7,17 @@ Chạy thực nghiệm đầy đủ trên dữ liệu thực tế đã tiền x�
 - Tất cả thuật toán CHỈ tối ưu trên nhu cầu dự báo (demand_forecast.csv),
   sau đó đánh giá công bằng trên 07 ngày kiểm tra thực tế (demand_actual_test.csv).
 
-Đầu ra tự động sinh tại results/ (bảng tổng hợp & biểu đồ) và results/SummaryForDemo/ (cho App Demo):
+Đầu ra tự động sinh tại results/ (bảng tổng hợp & biểu đồ) và results/demo/ (cho App Demo):
 - results/summary.csv                         (Bảng tổng hợp đầy đủ mọi lần chạy)
 - results/baseline_summary.csv                (No Transfer & Greedy baseline)
 - results/kla_summary.csv                     (KLA qua các seeds)
 - results/kla_ls_summary.csv                  (KLA-LS qua các seeds)
 - results/transfers_greedy.csv                (Lệnh điều chuyển chi tiết của Greedy)
 - results/kla_convergence.csv                 (Lịch sử hội tụ KLA vs KLA-LS làm nguồn vẽ biểu đồ)
-- results/SummaryForDemo/summary.csv          (Bản đồng bộ phục vụ Demo Streamlit)
-- results/SummaryForDemo/transfers_greedy.csv (Bản đồng bộ phục vụ Demo Streamlit)
-- results/SummaryForDemo/transfers_kla.csv    (Lệnh điều chuyển KLA - seed tốt nhất cho Demo)
-- results/SummaryForDemo/transfers_kla_ls.csv (Lệnh điều chuyển KLA-LS - seed tốt nhất cho Demo)
+- results/demo/summary.csv                    (Bản đồng bộ phục vụ Demo Streamlit)
+- results/demo/transfers_greedy.csv           (Bản đồng bộ phục vụ Demo Streamlit)
+- results/demo/transfers_kla.csv              (Lệnh điều chuyển KLA - seed tốt nhất cho Demo)
+- results/demo/transfers_kla_ls.csv           (Lệnh điều chuyển KLA-LS - seed tốt nhất cho Demo)
 - results/experiment_log.md                   (Nhật ký lần chạy mới nhất, có mã run_01, run_02, ...)
 - results/logs/run_XX.md                      (Lưu trữ riêng từng lần chạy: run_01.md, run_02.md, ..., run_100.md)
 - results/compare_cost.png                    (Biểu đồ cột so sánh tổng chi phí theo phương pháp & kịch bản)
@@ -55,7 +55,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 RESULTS_DIR = PROJECT_ROOT / "results"
 LOGS_DIR = RESULTS_DIR / "logs"
-DEMO_DIR = RESULTS_DIR / "SummaryForDemo"
+DEMO_DIR = RESULTS_DIR / "demo"
 
 SCENARIOS = ["NORMAL", "FLASH_SALE", "SURGE"]
 SEEDS = [42, 43, 44, 45, 46]
@@ -327,7 +327,7 @@ def main() -> int:
 
     # Lưu tất cả các file CSV kết quả:
     # - results/: lưu kết quả thực nghiệm chính
-    # - results/SummaryForDemo/: đầy đủ các file CSV phục vụ trực tiếp cho App Streamlit
+    # - results/demo/: đầy đủ các file CSV phục vụ trực tiếp cho App Streamlit
     summary_df = pd.DataFrame(all_records)
     summary_df.to_csv(RESULTS_DIR / "summary.csv", index=False)
     summary_df.to_csv(DEMO_DIR / "summary.csv", index=False)

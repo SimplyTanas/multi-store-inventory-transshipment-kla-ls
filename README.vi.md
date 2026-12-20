@@ -70,7 +70,7 @@ Hệ thống tối ưu hóa metaheuristic lai giữa **Kirchhoff's Law Algorithm
 │   ├── sensitivity_*.csv / *.png       # Kết quả phân tích độ nhạy tham số & siêu tham số
 │   ├── eda_report.md / experiment_log.md
 │   ├── logs/run_01.md .. run_10.md     # Lưu trữ nhật ký từng lần chạy
-│   ├── SummaryForDemo/                 # Dữ liệu đồng bộ phục vụ ứng dụng Streamlit
+│   ├── demo/                           # Dữ liệu đồng bộ phục vụ ứng dụng Streamlit
 │   └── *.png                           # Biểu đồ EDA, chi phí, Fill Rate & hội tụ
 ├── src/
 │   ├── prepare_data.py                 # Lọc M5, EDA, dự báo & sinh kịch bản

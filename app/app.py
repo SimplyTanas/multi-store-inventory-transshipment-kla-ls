@@ -18,7 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_ROOT / "src"
 DATA_DIR = PROJECT_ROOT / "data"
 RESULTS_DIR = PROJECT_ROOT / "results"
-DEMO_DIR = RESULTS_DIR / "SummaryForDemo"
+DEMO_DIR = RESULTS_DIR / "demo"
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -117,7 +117,7 @@ if not summary_path.exists() or summary_path.stat().st_size == 0:
 # Thực hiện tính toán hoặc nạp kết quả đã tính trước
 if run_mode == "Chạy tối ưu trực tiếp (Live)" or not summary_path.exists() or summary_path.stat().st_size == 0:
     if run_mode != "Chạy tối ưu trực tiếp (Live)":
-        st.info("Chưa tìm thấy `results/SummaryForDemo/summary.csv` nên hệ thống đang tự chạy trực tiếp cho kịch bản hiện tại.")
+        st.info("Chưa tìm thấy `results/demo/summary.csv` nên hệ thống đang tự chạy trực tiếp cho kịch bản hiện tại.")
 
     x_none = no_transfer_plan(instance)
     x_greedy, info_g = solve_greedy(instance)
@@ -171,7 +171,7 @@ else:
     comp_df["_ord"] = comp_df["method"].map(order_map).fillna(99)
     comp_df = comp_df.sort_values("_ord").drop(columns="_ord").reset_index(drop=True)
 
-    # Khôi phục ma trận lệnh điều chuyển đã tính trước từ results/SummaryForDemo/
+    # Khôi phục ma trận lệnh điều chuyển đã tính trước từ results/demo/
     x_none = no_transfer_plan(instance)
     file_map = {
         "Greedy": DEMO_DIR / "transfers_greedy.csv",
@@ -190,7 +190,7 @@ else:
 
     sim_chosen = simulate_7_days(chosen_x, instance, use_actual=True)
     sim_none = simulate_7_days(x_none, instance, use_actual=True)
-    mode_badge = "Chế độ: **Kịch bản đã tính trước từ `results/SummaryForDemo/`** (biểu đồ so sánh hiển thị trung bình 5 seeds; 4 thẻ KPI & bảng lệnh hiển thị nghiệm tốt nhất theo hàm mục tiêu dự báo)"
+    mode_badge = "Chế độ: **Kịch bản đã tính trước từ `results/demo/`** (biểu đồ so sánh hiển thị trung bình 5 seeds; 4 thẻ KPI & bảng lệnh hiển thị nghiệm tốt nhất theo hàm mục tiêu dự báo)"
 
 st.markdown(mode_badge)
 

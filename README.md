@@ -70,7 +70,7 @@ Evaluated strictly on the held-out 7-day test demand (`pop_size = 15`, `max_iter
 │   ├── sensitivity_*.csv / *.png       # Objective & hyperparameter sensitivity outputs
 │   ├── eda_report.md / experiment_log.md
 │   ├── logs/run_01.md .. run_10.md     # Archived experiment logs
-│   ├── SummaryForDemo/                 # Synchronized CSVs powering the Streamlit app
+│   ├── demo/                           # Synchronized CSVs powering the Streamlit app
 │   └── *.png                           # EDA, cost, service & convergence charts
 ├── src/
 │   ├── prepare_data.py                 # M5 extraction, EDA, forecasting & scenario generation
